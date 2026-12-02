@@ -10,11 +10,8 @@ import type {
 } from "./types.ts";
 
 /**
- * A central limit order book for one symbol, with price-time priority matching.
- *
- * Start reading at `submit`: every incoming order first trades against the
- * opposite side for as long as prices cross, then any limit remainder rests on
- * its own side and waits.
+ * A central limit order book for one symbol, with price-time priority matching. Start reading at `submit`.
+ * An incoming order trades against the opposite side while prices cross. Then a limit remainder rests on its own side.
  */
 export class OrderBook {
 	private readonly bids = new BookSide("buy");
@@ -40,8 +37,7 @@ export class OrderBook {
 		// 1. Match: trade against the opposite side while prices cross.
 		const trades = this.match(taker, limitPrice);
 
-		// 2. Rest: a limit order keeps its unfilled remainder on the book;
-		//    a market order's remainder is discarded.
+		// 2. Rest: a limit order keeps its unfilled remainder on the book, and a market order drops it.
 		let restingQuantity = 0;
 		if (request.type === "limit" && taker.remaining > 0) {
 			this.ownSide(taker.side).add(taker);
@@ -90,9 +86,8 @@ export class OrderBook {
 	}
 
 	/**
-	 * The heart of the engine. Repeatedly takes the best level on the opposite
-	 * side (price priority) and, within it, the oldest order (time priority),
-	 * until the taker is filled or the prices stop crossing.
+	 * The heart of the engine. It takes the best level of the opposite side, which is price priority.
+	 * Within it, it takes the oldest order, which is time priority. It stops when the taker fills or the prices stop crossing.
 	 */
 	private match(taker: RestingOrder, limitPrice: number | null): Trade[] {
 		const opposite = this.oppositeSide(taker.side);
@@ -153,9 +148,8 @@ export class OrderBook {
 }
 
 /**
- * Do the prices cross? A buyer crosses an ask priced at or below its limit; a
- * seller crosses a bid priced at or above its limit. A market order (no limit)
- * crosses anything.
+ * Whether the prices cross. A buyer crosses an ask at or below its limit, and a seller crosses a bid at or above it.
+ * A market order has no limit, so it crosses anything.
  */
 function crosses(
 	takerSide: Side,

@@ -10,9 +10,8 @@ const isPositiveInteger = (value: unknown): value is number =>
 	Number.isSafeInteger(value) && (value as number) > 0;
 
 /**
- * Turns untrusted input (a parsed JSON body) into an `OrderRequest`, or
- * explains what is wrong with it. The engine trusts its input, so every check
- * lives here, at the edge.
+ * Turns an untrusted parsed JSON body into an `OrderRequest`, or says what is wrong with it.
+ * The engine trusts its input, so every check lives here, at the edge.
  */
 export function parseOrderRequest(input: unknown): ParseResult {
 	if (typeof input !== "object" || input === null) {

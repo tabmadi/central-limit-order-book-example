@@ -1,16 +1,26 @@
 name: Bug Report
 description: Report a bug
-title: "fix: "
-labels: ["bug", "triage"]
+labels: ["kind/bug", "status/triage"]
 assignees: []
 
 body:
+  - type: markdown
+    attributes:
+      value: Use a plain title that names the problem, such as `Console shows a blank page after sign-in`.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened
-      description: Describe what happened, and what you expected to happen.
-      placeholder: Describe what you see.
+      description: Describe what happened, who it affects, and what it stops them from doing.
+      placeholder: After sign-in, operators see a blank page and cannot check pending orders.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: What you expected
+      description: Describe what should happen. The team uses this result to check the fix.
+      placeholder: The console opens after I sign in.
     validations:
       required: true
   - type: textarea
@@ -21,33 +31,7 @@ body:
       placeholder: |
         1. Go to the page
         2. Click the control
-        3. Scroll down
-        4. See the error
-    validations:
-      required: true
-  - type: dropdown
-    id: browsers
-    attributes:
-      label: The browsers that show the problem, if any
-      multiple: true
-      options:
-        - Firefox
-        - Chrome
-        - Safari
-        - Microsoft Edge
-        - Opera
-    validations:
-      required: false
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating System
-      description: The operating system you use.
-      options:
-        - Windows
-        - macOS
-        - Linux
-        - Other
+        3. See the error
     validations:
       required: true
   - type: textarea
@@ -56,8 +40,12 @@ body:
       label: Relevant log output
       description: Paste any relevant log output. It is formatted as code, so do not add backticks.
       render: shell
+    validations:
+      required: false
   - type: textarea
     id: additional-context
     attributes:
       label: Additional context
-      description: Add any other information about the problem here.
+      description: Add the version, the environment, or other information that helps.
+    validations:
+      required: false

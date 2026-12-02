@@ -58,15 +58,15 @@ Prices are in **ticks**, such as cents, and quantities are in **lots**. Both are
 
 ## Run it
 
-1. Install [mise](https://mise.jdx.dev/getting-started.html).
-2. Install the tools, dependencies, and hooks, then start the server:
+1. Install [Nix](https://nixos.org/download/) with flakes.
+2. Enter the dev shell, install the dependencies and hooks, then start the server:
 
    ```bash
    git clone git@github.com:tabmadi/central-limit-order-book-example.git
    cd central-limit-order-book-example
-   mise install
-   mise run setup
-   mise run dev
+   nix develop
+   just setup
+   just dev
    ```
 
 3. Trade against it with `curl`:
@@ -143,14 +143,15 @@ A real exchange adds much more. Each item is a good exercise:
 
 | Task | Does |
 | --- | --- |
-| `mise run setup` | Installs the locked dependencies and the git hooks |
-| `mise run dev` | Starts the server and reloads on change |
-| `mise run start` | Starts the server |
-| `mise run test` | Runs the tests |
-| `mise run lint` | Runs Biome with warnings as errors, `tsc --noEmit`, `rumdl`, and `gitleaks` |
-| `mise run format` | Applies every formatter |
-| `mise run check` | Runs `lint` and `test`. Run it before you finish a change |
-| `mise run ci` | Runs exactly what CI runs. The `pre-push` hook runs it too |
+| `just setup` | Installs the locked dependencies and the git hooks |
+| `just dev` | Starts the server and reloads on change |
+| `just start` | Starts the server |
+| `just test` | Runs the tests |
+| `just lint` | Runs every linter: Biome with warnings as errors, `tsc --noEmit`, the prose, Markdown, and secret checks |
+| `just format` | Applies every formatter |
+| `just check` | Runs `lint` and `test`. Run it before you finish a change |
+| `just ci` | Runs every check of `flake.nix` in the Nix sandbox, as CI does |
+| `just bun-nix` | Writes `bun.nix` again after a dependency change |
 
 ## License
 

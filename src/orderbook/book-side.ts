@@ -2,15 +2,8 @@ import { PriceLevel } from "./price-level.ts";
 import type { LevelSnapshot, RestingOrder, Side } from "./types.ts";
 
 /**
- * One side of the book: all bids, or all asks.
- *
- * Levels are kept sorted best-first, which gives "price priority": the
- * matching engine only ever needs `levels[0]`.
- * - bids: highest price first (the buyer willing to pay most goes first)
- * - asks: lowest price first (the seller willing to accept least goes first)
- *
- * A sorted array keeps the code readable. Inserting a new price is O(n);
- * production engines use a balanced tree or a heap for O(log n).
+ * One side of the book, sorted best first, so the engine only needs `levels[0]`. Bids sort highest first, asks lowest first.
+ * A sorted array keeps the code readable. A new price costs O(n), and production engines use a tree or a heap for O(log n).
  */
 export class BookSide {
 	readonly side: Side;
@@ -64,7 +57,7 @@ export class BookSide {
 		}));
 	}
 
-	/** Is price `a` better than price `b` for this side? */
+	/** Whether price `a` is better than price `b` for this side. */
 	private isBetter(a: number, b: number): boolean {
 		return this.side === "buy" ? a > b : a < b;
 	}

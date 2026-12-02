@@ -1,10 +1,8 @@
 import type { RestingOrder } from "./types.ts";
 
 /**
- * Every resting order at one price, in arrival order.
- *
- * The queue is what gives "time priority": at the same price, whoever arrived
- * first sits at the front and is filled first.
+ * Every resting order at one price, in arrival order. The queue gives time priority:
+ * at the same price, the order that arrived first sits at the front and fills first.
  */
 export class PriceLevel {
 	readonly price: number;
@@ -62,7 +60,7 @@ export class PriceLevel {
 		return front;
 	}
 
-	/** Takes an order out of the queue wherever it is (a cancel). */
+	/** Takes an order out of the queue wherever it is. A cancel uses it. */
 	remove(orderId: number): RestingOrder | undefined {
 		const index = this.queue.findIndex((order) => order.id === orderId);
 		if (index === -1) {

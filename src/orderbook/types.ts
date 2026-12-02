@@ -1,17 +1,14 @@
 /**
- * Domain types for a single-symbol central limit order book.
- *
- * Prices and quantities are plain integers: a price is a number of ticks
- * (e.g. cents) and a quantity is a number of lots. Real exchanges do the same
- * so that `0.1 + 0.2 !== 0.3` can never corrupt a balance.
+ * Domain types for a central limit order book of one symbol. A price is an integer number of ticks, such as cents.
+ * A quantity is an integer number of lots. Real exchanges do the same, so `0.1 + 0.2 !== 0.3` never corrupts a balance.
  */
 
-/** A buyer submits a `buy` (a bid), a seller submits a `sell` (an ask). */
+/** A buyer submits a `buy`, which is a bid. A seller submits a `sell`, which is an ask. */
 export type Side = "buy" | "sell";
 
 /**
- * - `limit`: trade at this price or better; whatever does not fill rests on the book.
- * - `market`: trade immediately at any price; whatever does not fill is discarded.
+ * A `limit` order trades at its price or better, and its remainder rests on the book.
+ * A `market` order trades now at any price, and its remainder is dropped.
  */
 export type OrderType = "limit" | "market";
 
@@ -43,8 +40,8 @@ export interface RestingOrder {
 }
 
 /**
- * A match between two orders. The `maker` is the order that was already
- * resting on the book; the `taker` is the incoming order that crossed it.
+ * A match between two orders. The `maker` is the order that was resting on the book.
+ * The `taker` is the incoming order that crossed it.
  */
 export interface Trade {
 	id: number;
@@ -56,10 +53,8 @@ export interface Trade {
 }
 
 /**
- * - `filled`: the whole quantity traded.
- * - `partially_filled`: some traded; the rest rests (limit) or was discarded (market).
- * - `resting`: nothing traded; the whole order rests on the book.
- * - `cancelled`: nothing traded and nothing rests (a market order on an empty side).
+ * `filled`: all traded. `partially_filled`: some traded, and a limit rest rests while a market rest is dropped.
+ * `resting`: nothing traded, and the whole order rests. `cancelled`: nothing traded and nothing rests, as for a market order on an empty side.
  */
 export type OrderStatus =
 	| "filled"
@@ -85,9 +80,9 @@ export interface LevelSnapshot {
 }
 
 export interface BookSnapshot {
-	/** Best (highest) bid first. */
+	/** The best bid, which is the highest, first. */
 	bids: LevelSnapshot[];
-	/** Best (lowest) ask first. */
+	/** The best ask, which is the lowest, first. */
 	asks: LevelSnapshot[];
 	/** `bestAsk - bestBid`, or `null` while either side is empty. */
 	spread: number | null;
